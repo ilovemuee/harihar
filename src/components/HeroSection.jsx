@@ -9,13 +9,11 @@ import {
 } from 'lucide-react';
 import { resumeData } from '../data/resumeData';
 import { PixelWorkstation } from './PixelArtAssets';
-import { HeroParallaxScene } from './ParallaxBackdrop';
 
 export function HeroSection({
   scrollY,
   mouseX,
   mouseY,
-  theme,
   onOpenTerminal,
   onOpenAtsModal,
   onOpenMusoDemo,
@@ -40,20 +38,9 @@ export function HeroSection({
   return (
     <section
       id="top"
-      className="relative overflow-hidden border-b-2"
-      style={{ borderColor: 'var(--border-main)' }}
+      className="relative mx-auto flex min-h-[86vh] max-w-6xl flex-col justify-center px-4 pt-10 pb-16 sm:px-6 lg:pt-14"
     >
-      {/* Dedicated multi-layer parallax pixel skyline stage */}
-      <HeroParallaxScene
-        scrollY={scrollY}
-        mouseX={mouseX}
-        mouseY={mouseY}
-        theme={theme}
-      />
-
-      {/* Foreground Hero Content with generous bottom clearance so the city skyline shines clearly below */}
-      <div className="relative z-10 mx-auto flex min-h-[92vh] max-w-6xl flex-col justify-center px-4 pt-12 pb-44 sm:px-6 sm:pb-52 lg:pt-16">
-        <div className="grid items-center gap-10 lg:grid-cols-12">
+      <div className="grid items-center gap-10 lg:grid-cols-12">
         {/* Left Column */}
         <div
           className="space-y-6 lg:col-span-7"
@@ -237,7 +224,6 @@ export function HeroSection({
             </div>
           </div>
         </div>
-      </div>
       </div>
     </section>
   );

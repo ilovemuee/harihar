@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { useParallax } from './hooks/useParallax';
-import { CrtOverlay } from './components/ParallaxBackdrop';
+import { ParallaxBackdrop } from './components/ParallaxBackdrop';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
-import { PixelCircuitDivider, PixelSkyline } from './components/PixelArtAssets';
+import { PixelCircuitDivider } from './components/PixelArtAssets';
 import {
   AboutSection,
   ExperienceSection,
@@ -104,9 +104,16 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen" style={{ backgroundColor: 'var(--bg-page)' }}>
-      {/* Optional CRT Scanlines Overlay */}
-      <CrtOverlay enabled={crtEnabled} theme={theme} />
+    <div className="relative min-h-screen">
+      {/* Full-page scrolling parallax pixel skyline world */}
+      <ParallaxBackdrop
+        scrollY={scrollY}
+        scrollProgress={scrollProgress}
+        mouseX={mouseX}
+        mouseY={mouseY}
+        crtEnabled={crtEnabled}
+        theme={theme}
+      />
 
       {/* Sticky Pro HUD Navigation */}
       <Navbar
@@ -158,74 +165,44 @@ export default function App() {
 
       {/* Main Content */}
       <main>
-        {/* 1. Dedicated Parallax Pixel Skyline Hero Stage */}
         <HeroSection
           scrollY={scrollY}
           mouseX={mouseX}
           mouseY={mouseY}
-          theme={theme}
           onOpenTerminal={() => setTerminalOpen(true)}
           onOpenAtsModal={() => setAtsOpen(true)}
           onOpenMusoDemo={() => openProject(resumeData.projects[0], 'demo')}
         />
 
-        {/* 2. Solid, Ultra-Clean Resume Content Canvas (glides smoothly over Hero skyline, zero background clutter) */}
-        <div
-          className="relative z-10 pt-10"
-          style={{
-            backgroundColor: 'var(--bg-page)',
-            backgroundImage:
-              'linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px)',
-            backgroundSize: '48px 48px',
-          }}
-        >
-          <AboutSection />
-
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <PixelCircuitDivider />
-          </div>
-          <ExperienceSection scrollY={scrollY} />
-
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <PixelCircuitDivider />
-          </div>
-          <SkillsSection />
-
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <PixelCircuitDivider />
-          </div>
-          <ProjectsSection onOpenProject={openProject} />
-
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <PixelCircuitDivider />
-          </div>
-          <CredentialsSection />
-
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <PixelCircuitDivider />
-          </div>
-          <ContactSection onNotify={notify} />
-
-          {/* 3. Clean Unobstructed Parallax Pixel Skyline Horizon Strip directly above Footer */}
-          <div className="relative h-32 w-full overflow-hidden sm:h-44 no-print" aria-hidden="true">
-            <div
-              className="absolute -inset-x-12 bottom-0 h-32 opacity-85 sm:h-44"
-              style={{
-                transform: `translate3d(${mouseX * -10}px, 0, 0)`,
-              }}
-            >
-              <PixelSkyline variant="far" theme={theme} />
-            </div>
-            <div
-              className="absolute -inset-x-16 bottom-0 h-24 opacity-100 sm:h-32"
-              style={{
-                transform: `translate3d(${mouseX * -20}px, 0, 0)`,
-              }}
-            >
-              <PixelSkyline variant="near" theme={theme} />
-            </div>
-          </div>
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <PixelCircuitDivider />
         </div>
+        <AboutSection />
+
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <PixelCircuitDivider />
+        </div>
+        <ExperienceSection scrollY={scrollY} />
+
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <PixelCircuitDivider />
+        </div>
+        <SkillsSection />
+
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <PixelCircuitDivider />
+        </div>
+        <ProjectsSection onOpenProject={openProject} />
+
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <PixelCircuitDivider />
+        </div>
+        <CredentialsSection />
+
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <PixelCircuitDivider />
+        </div>
+        <ContactSection onNotify={notify} />
       </main>
 
       {/* Footer */}
