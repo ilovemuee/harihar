@@ -1,5 +1,4 @@
 import React from 'react';
-import { PixelSkyline } from './PixelArtAssets';
 
 const STARS = [
   { x: 6, y: 8, s: 2, d: '0s' },
@@ -124,26 +123,6 @@ export function ParallaxBackdrop({ scrollY, mouseX, mouseY, crtEnabled, theme })
             <rect x="4" y="9" width="32" height="4" fill={isLight ? '#e2e8f0' : '#64748b'} />
           </svg>
         </div>
-      </div>
-
-      {/* LAYER 3: Far Metropolitan Skyscrapers (grounded at bottom, smooth horizontal + subtle vertical depth parallax) */}
-      <div
-        className={`absolute -inset-x-16 bottom-0 h-56 sm:h-72 ${isLight ? 'opacity-55' : 'opacity-65'}`}
-        style={{
-          transform: `translate3d(${mouseX * -14 - Math.min(48, scrollY * 0.015)}px, ${Math.min(28, scrollY * 0.012)}px, 0)`,
-        }}
-      >
-        <PixelSkyline variant="far" theme={theme} />
-      </div>
-
-      {/* LAYER 4: Near Corporate Tech-Campus Skyline (always rooted to bottom edge, never floats) */}
-      <div
-        className={`absolute -inset-x-20 bottom-0 h-44 sm:h-56 ${isLight ? 'opacity-70' : 'opacity-85'}`}
-        style={{
-          transform: `translate3d(${mouseX * -26 - Math.min(84, scrollY * 0.03)}px, ${Math.min(14, scrollY * 0.006)}px, 0)`,
-        }}
-      >
-        <PixelSkyline variant="near" theme={theme} />
       </div>
 
       {/* Optional CRT Scanlines Overlay */}
