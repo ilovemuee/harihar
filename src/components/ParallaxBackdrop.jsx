@@ -138,24 +138,38 @@ export function ParallaxBackdrop({ scrollY, scrollProgress, mouseX, mouseY, crtE
         }}
       />
 
-      {/* LAYER 3: Far Skyscrapers — parallel scroll parallax, grounded to bottom */}
+      {/* LAYER 3: Far Skyscrapers — seamless 4:1 fixed-proportion tiles (never clip or stretch at any width) */}
       <div
-        className={`absolute -inset-x-36 bottom-0 h-48 sm:h-60 ${isLight ? 'opacity-50' : 'opacity-55'}`}
+        className={`absolute bottom-0 left-[-48px] flex flex-nowrap ${isLight ? 'opacity-55' : 'opacity-65'}`}
         style={{
           transform: `translate3d(${farShiftX}px, 0, 0)`,
         }}
       >
-        <PixelSkyline variant="far" theme={theme} />
+        {[0, 1, 2, 3].map((tile) => (
+          <PixelSkyline
+            key={`far-${tile}`}
+            variant="far"
+            theme={theme}
+            className="h-[180px] w-[720px] sm:h-[210px] sm:w-[840px]"
+          />
+        ))}
       </div>
 
-      {/* LAYER 4: Near Corporate Tech-Campus Skyline — faster parallel scroll parallax, grounded to bottom */}
+      {/* LAYER 4: Near Corporate Tech-Campus Skyline — seamless 4:1 fixed-proportion tiles (always 100% visible) */}
       <div
-        className={`absolute -inset-x-52 bottom-0 h-36 sm:h-44 ${isLight ? 'opacity-65' : 'opacity-72'}`}
+        className={`absolute bottom-0 left-[-64px] flex flex-nowrap ${isLight ? 'opacity-72' : 'opacity-85'}`}
         style={{
           transform: `translate3d(${nearShiftX}px, 0, 0)`,
         }}
       >
-        <PixelSkyline variant="near" theme={theme} />
+        {[0, 1, 2, 3].map((tile) => (
+          <PixelSkyline
+            key={`near-${tile}`}
+            variant="near"
+            theme={theme}
+            className="h-[145px] w-[580px] sm:h-[175px] sm:w-[700px]"
+          />
+        ))}
       </div>
 
       {/* Optional CRT Scanlines Overlay */}

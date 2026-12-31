@@ -275,9 +275,9 @@ export function PixelSkyline({ variant = 'far', theme = 'dark', className = '' }
     return (
       <svg
         viewBox="0 0 640 160"
-        preserveAspectRatio="xMidYMax slice"
+        preserveAspectRatio="xMidYMax meet"
         shapeRendering="crispEdges"
-        className={`pixel-art w-full h-full ${className}`}
+        className={`pixel-art block shrink-0 ${className}`}
         aria-hidden="true"
       >
         {farBuildings.map((b, idx) => {
@@ -355,9 +355,9 @@ export function PixelSkyline({ variant = 'far', theme = 'dark', className = '' }
   return (
     <svg
       viewBox="0 0 640 160"
-      preserveAspectRatio="xMidYMax slice"
+      preserveAspectRatio="xMidYMax meet"
       shapeRendering="crispEdges"
-      className={`pixel-art w-full h-full ${className}`}
+      className={`pixel-art block shrink-0 ${className}`}
       aria-hidden="true"
     >
       {nearBuildings.map((b, idx) => {
