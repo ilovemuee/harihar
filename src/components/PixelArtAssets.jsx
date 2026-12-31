@@ -202,71 +202,233 @@ export function PixelDevAvatar({ className = '' }) {
 }
 
 /**
- * Theme-aware Pixel-Art Tech City & Data Center Skyline.
+ * Realistic, proportional, theme-aware Pixel-Art City & Tech Campus Skyline.
+ * Uses preserveAspectRatio="xMidYMax slice" so buildings & windows never stretch
+ * or distort across screen widths, with a solid grounded base skirt.
  */
 export function PixelSkyline({ variant = 'far', theme = 'dark', className = '' }) {
   const isLight = theme === 'light';
-  const fillMain = isLight
-    ? variant === 'far'
+  const isFar = variant === 'far';
+
+  const bodyPrimary = isLight
+    ? isFar
       ? '#cbd5e1'
       : '#94a3b8'
-    : variant === 'far'
-      ? '#0f172a'
-      : '#131d35';
+    : isFar
+      ? '#0d1526'
+      : '#111c33';
 
-  const windowColor = isLight
-    ? variant === 'far'
-      ? '#ffffff'
+  const bodySecondary = isLight
+    ? isFar
+      ? '#dbe4ee'
+      : '#a8b8cc'
+    : isFar
+      ? '#131f38'
+      : '#182745';
+
+  const roofTrim = isLight
+    ? isFar
+      ? '#94a3b8'
+      : '#64748b'
+    : isFar
+      ? '#1e2f52'
+      : '#263b63';
+
+  const winLit = isLight
+    ? isFar
+      ? '#f8fafc'
       : '#e0f2fe'
-    : variant === 'far'
+    : isFar
       ? '#38bdf8'
       : '#fbbf24';
 
-  const windowAlt = isLight ? '#bae6fd' : variant === 'far' ? '#818cf8' : '#38bdf8';
+  const winCool = isLight
+    ? '#bae6fd'
+    : isFar
+      ? '#60a5fa'
+      : '#38bdf8';
+
+  const winDim = isLight
+    ? '#e2e8f0'
+    : '#1e293b';
+
+  if (isFar) {
+    // Far layer: tall distant metropolitan skyscrapers & spires
+    const farBuildings = [
+      { x: 0, y: 68, w: 44, h: 92, step: true },
+      { x: 42, y: 42, w: 36, h: 118, spire: true },
+      { x: 76, y: 58, w: 50, h: 102, step: false },
+      { x: 124, y: 30, w: 42, h: 130, spire: true },
+      { x: 164, y: 74, w: 38, h: 86, step: false },
+      { x: 200, y: 46, w: 54, h: 114, step: true },
+      { x: 252, y: 24, w: 40, h: 136, spire: true },
+      { x: 290, y: 62, w: 48, h: 98, step: false },
+      { x: 336, y: 38, w: 44, h: 122, step: true },
+      { x: 378, y: 54, w: 52, h: 106, step: false },
+      { x: 428, y: 28, w: 38, h: 132, spire: true },
+      { x: 464, y: 64, w: 46, h: 96, step: false },
+      { x: 508, y: 40, w: 48, h: 120, step: true },
+      { x: 554, y: 52, w: 44, h: 108, spire: true },
+      { x: 596, y: 66, w: 44, h: 94, step: false },
+    ];
+
+    return (
+      <svg
+        viewBox="0 0 640 160"
+        preserveAspectRatio="xMidYMax slice"
+        shapeRendering="crispEdges"
+        className={`pixel-art w-full h-full ${className}`}
+        aria-hidden="true"
+      >
+        {farBuildings.map((b, idx) => {
+          const cols = Math.floor((b.w - 10) / 7);
+          const rows = Math.floor((b.h - 36) / 8);
+          return (
+            <g key={b.x}>
+              {/* Rooftop spire */}
+              {b.spire && (
+                <>
+                  <rect x={b.x + Math.floor(b.w / 2) - 4} y={b.y - 6} width="8" height="6" fill={roofTrim} />
+                  <rect x={b.x + Math.floor(b.w / 2) - 1} y={b.y - 18} width="2" height="12" fill={roofTrim} />
+                  <rect
+                    x={b.x + Math.floor(b.w / 2) - 1}
+                    y={b.y - 20}
+                    width="2"
+                    height="2"
+                    fill={idx % 2 === 0 ? '#f43f5e' : '#34d399'}
+                    className="animate-blink-led"
+                    style={{ animationDelay: `${idx * 0.35}s` }}
+                  />
+                </>
+              )}
+              {/* Stepped architectural crown */}
+              {b.step && (
+                <rect x={b.x + 6} y={b.y - 8} width={b.w - 12} height="8" fill={bodySecondary} />
+              )}
+              {/* Main skyscraper body */}
+              <rect x={b.x} y={b.y} width={b.w} height={b.h} fill={idx % 2 === 0 ? bodyPrimary : bodySecondary} />
+              {/* Side shadow edge for 3D depth */}
+              <rect x={b.x + b.w - 4} y={b.y} width="4" height={b.h} fill={roofTrim} opacity="0.45" />
+              {/* Roof parapet line */}
+              <rect x={b.x} y={b.y} width={b.w} height="2" fill={roofTrim} />
+              {/* Proportional pixel window grid */}
+              {Array.from({ length: Math.min(rows, 9) }).map((_, r) =>
+                Array.from({ length: Math.min(cols, 5) }).map((__, c) => {
+                  const seed = (idx * 13 + r * 7 + c * 5) % 11;
+                  if (seed < 4) return null;
+                  return (
+                    <rect
+                      key={`${r}-${c}`}
+                      x={b.x + 5 + c * 7}
+                      y={b.y + 7 + r * 8}
+                      width="3"
+                      height="4"
+                      fill={seed > 8 ? winLit : seed > 6 ? winCool : winDim}
+                      opacity={isLight ? 0.75 : seed > 6 ? 0.5 : 0.35}
+                    />
+                  );
+                })
+              )}
+            </g>
+          );
+        })}
+        {/* Solid grounded horizon skirt */}
+        <rect x="0" y="138" width="640" height="22" fill={bodyPrimary} />
+      </svg>
+    );
+  }
+
+  // Near layer: detailed modern IT campus & corporate glass towers
+  const nearBuildings = [
+    { x: 0, y: 78, w: 58, h: 82, style: 'glass' },
+    { x: 64, y: 60, w: 54, h: 100, style: 'tower' },
+    { x: 124, y: 86, w: 66, h: 74, style: 'campus' },
+    { x: 196, y: 52, w: 56, h: 108, style: 'tower' },
+    { x: 258, y: 76, w: 64, h: 84, style: 'glass' },
+    { x: 328, y: 64, w: 52, h: 96, style: 'tower' },
+    { x: 386, y: 84, w: 68, h: 76, style: 'campus' },
+    { x: 460, y: 56, w: 58, h: 104, style: 'glass' },
+    { x: 524, y: 74, w: 56, h: 86, style: 'tower' },
+    { x: 584, y: 82, w: 56, h: 78, style: 'glass' },
+  ];
 
   return (
     <svg
-      viewBox="0 0 320 72"
-      preserveAspectRatio="none"
+      viewBox="0 0 640 160"
+      preserveAspectRatio="xMidYMax slice"
       shapeRendering="crispEdges"
       className={`pixel-art w-full h-full ${className}`}
       aria-hidden="true"
     >
-      <rect x="0" y="38" width="26" height="34" fill={fillMain} />
-      <rect x="24" y="22" width="22" height="50" fill={fillMain} />
-      <rect x="33" y="14" width="2" height="8" fill={fillMain} />
-      <rect x="33" y="13" width="2" height="2" fill="#f43f5e" className="animate-blink-led" />
+      {nearBuildings.map((b, idx) => {
+        const floors = Math.floor((b.h - 26) / 10);
+        return (
+          <g key={b.x}>
+            {/* Rooftop HVAC / mechanical penthouse */}
+            <rect x={b.x + 8} y={b.y - 5} width="14" height="5" fill={roofTrim} />
+            {b.style === 'tower' && (
+              <rect x={b.x + b.w - 16} y={b.y - 9} width="6" height="9" fill={roofTrim} />
+            )}
 
-      <rect x="52" y="32" width="34" height="40" fill={fillMain} />
-      <rect x="90" y="18" width="28" height="54" fill={fillMain} />
-      <rect x="122" y="40" width="24" height="32" fill={fillMain} />
-      <rect x="150" y="26" width="38" height="46" fill={fillMain} />
-      <rect x="167" y="16" width="2" height="10" fill={fillMain} />
-      <rect x="167" y="15" width="2" height="2" fill="#10b981" className="animate-blink-led" />
+            {/* Main building facade */}
+            <rect x={b.x} y={b.y} width={b.w} height={b.h} fill={bodyPrimary} />
+            {/* Side depth bevel */}
+            <rect x={b.x + b.w - 6} y={b.y} width="6" height={b.h} fill={roofTrim} opacity="0.5" />
+            {/* Top cornice highlight */}
+            <rect x={b.x} y={b.y} width={b.w} height="2" fill={winCool} opacity={isLight ? 0.65 : 0.35} />
 
-      <rect x="194" y="34" width="26" height="38" fill={fillMain} />
-      <rect x="224" y="16" width="32" height="56" fill={fillMain} />
-      <rect x="260" y="30" width="28" height="42" fill={fillMain} />
-      <rect x="292" y="24" width="28" height="48" fill={fillMain} />
+            {/* Floor-by-floor architectural windows */}
+            {b.style === 'glass'
+              ? Array.from({ length: Math.min(floors, 7) }).map((_, f) => (
+                  <g key={f}>
+                    {/* Continuous horizontal glass curtain-wall band */}
+                    <rect
+                      x={b.x + 5}
+                      y={b.y + 7 + f * 10}
+                      width={b.w - 15}
+                      height="4"
+                      fill={winDim}
+                      opacity={isLight ? 0.85 : 0.7}
+                    />
+                    {/* Lit office segments inside the glass band */}
+                    {((idx + f) % 3 !== 0) && (
+                      <rect
+                        x={b.x + 7 + ((f * 9) % 14)}
+                        y={b.y + 7 + f * 10}
+                        width="12"
+                        height="4"
+                        fill={(idx + f) % 2 === 0 ? winCool : winLit}
+                        opacity={isLight ? 0.85 : 0.65}
+                      />
+                    )}
+                  </g>
+                ))
+              : Array.from({ length: Math.min(floors, 8) }).map((_, f) =>
+                  Array.from({ length: Math.floor((b.w - 14) / 9) }).map((__, c) => {
+                    const seed = (idx * 11 + f * 5 + c * 3) % 7;
+                    return (
+                      <rect
+                        key={`${f}-${c}`}
+                        x={b.x + 6 + c * 9}
+                        y={b.y + 7 + f * 10}
+                        width="5"
+                        height="5"
+                        fill={seed === 0 ? winLit : seed < 3 ? winCool : winDim}
+                        opacity={isLight ? 0.82 : seed < 3 ? 0.65 : 0.45}
+                      />
+                    );
+                  })
+                )}
 
-      {[
-        [28, 26], [34, 26], [40, 26], [28, 34], [40, 34],
-        [58, 38], [66, 38], [74, 38], [58, 46], [74, 46],
-        [96, 24], [104, 24], [110, 24], [96, 32], [104, 40], [110, 48],
-        [156, 32], [164, 32], [176, 32], [156, 40], [170, 40], [180, 48],
-        [230, 22], [238, 22], [246, 22], [230, 30], [246, 38], [238, 46],
-        [266, 36], [276, 36], [298, 30], [306, 30], [298, 40],
-      ].map(([x, y], i) => (
-        <rect
-          key={`${x}-${y}`}
-          x={x}
-          y={y}
-          width="3"
-          height="3"
-          fill={i % 3 === 0 ? windowColor : windowAlt}
-          opacity={isLight ? 0.85 : i % 2 === 0 ? 0.65 : 0.35}
-        />
-      ))}
+            {/* Illuminated ground-floor lobby */}
+            <rect x={b.x + 6} y="138" width={b.w - 16} height="8" fill={winCool} opacity={isLight ? 0.45 : 0.22} />
+          </g>
+        );
+      })}
+
+      {/* Solid grounded street / horizon base */}
+      <rect x="0" y="146" width="640" height="14" fill={isLight ? '#64748b' : '#070b14'} />
+      <rect x="0" y="146" width="640" height="1" fill={winCool} opacity="0.3" />
     </svg>
   );
 }

@@ -126,21 +126,21 @@ export function ParallaxBackdrop({ scrollY, mouseX, mouseY, crtEnabled, theme })
         </div>
       </div>
 
-      {/* LAYER 3: Far Tech Campus Skyline */}
+      {/* LAYER 3: Far Metropolitan Skyscrapers (grounded at bottom, smooth horizontal + subtle vertical depth parallax) */}
       <div
-        className={`absolute inset-x-0 bottom-0 h-44 sm:h-56 ${isLight ? 'opacity-50' : 'opacity-55'}`}
+        className={`absolute -inset-x-16 bottom-0 h-56 sm:h-72 ${isLight ? 'opacity-55' : 'opacity-65'}`}
         style={{
-          transform: `translate3d(${mouseX * -22}px, ${Math.max(-120, -(scrollY * 0.08)) + 32}px, 0)`,
+          transform: `translate3d(${mouseX * -14 - Math.min(48, scrollY * 0.015)}px, ${Math.min(28, scrollY * 0.012)}px, 0)`,
         }}
       >
         <PixelSkyline variant="far" theme={theme} />
       </div>
 
-      {/* LAYER 4: Near City / Data Center Skyline */}
+      {/* LAYER 4: Near Corporate Tech-Campus Skyline (always rooted to bottom edge, never floats) */}
       <div
-        className={`absolute inset-x-0 bottom-0 h-32 sm:h-40 ${isLight ? 'opacity-65' : 'opacity-75'}`}
+        className={`absolute -inset-x-20 bottom-0 h-44 sm:h-56 ${isLight ? 'opacity-70' : 'opacity-85'}`}
         style={{
-          transform: `translate3d(${mouseX * -34}px, ${Math.max(-160, -(scrollY * 0.14)) + 44}px, 0)`,
+          transform: `translate3d(${mouseX * -26 - Math.min(84, scrollY * 0.03)}px, ${Math.min(14, scrollY * 0.006)}px, 0)`,
         }}
       >
         <PixelSkyline variant="near" theme={theme} />
