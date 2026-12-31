@@ -1,4 +1,5 @@
 import React from 'react';
+import { PixelSkyline } from './PixelArtAssets';
 
 const STARS = [
   { x: 6, y: 8, s: 2, d: '0s' },
@@ -123,6 +124,34 @@ export function ParallaxBackdrop({ scrollY, mouseX, mouseY, crtEnabled, theme })
             <rect x="4" y="9" width="32" height="4" fill={isLight ? '#e2e8f0' : '#64748b'} />
           </svg>
         </div>
+      </div>
+
+      {/* LAYER 3: Far Metropolitan Skyscrapers — grounded at bottom, smooth horizontal parallax */}
+      <div
+        className={`absolute -inset-x-24 bottom-0 h-44 sm:h-56 ${isLight ? 'opacity-35' : 'opacity-40'}`}
+        style={{
+          transform: `translate3d(${mouseX * -12 - Math.min(60, scrollY * 0.018)}px, 0, 0)`,
+          WebkitMaskImage:
+            'linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.6) 65%, transparent 100%)',
+          maskImage:
+            'linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.6) 65%, transparent 100%)',
+        }}
+      >
+        <PixelSkyline variant="far" theme={theme} />
+      </div>
+
+      {/* LAYER 4: Near Corporate Tech-Campus Skyline — firmly planted at bottom edge */}
+      <div
+        className={`absolute -inset-x-32 bottom-0 h-32 sm:h-40 ${isLight ? 'opacity-45' : 'opacity-55'}`}
+        style={{
+          transform: `translate3d(${mouseX * -24 - Math.min(110, scrollY * 0.035)}px, 0, 0)`,
+          WebkitMaskImage:
+            'linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.7) 70%, transparent 100%)',
+          maskImage:
+            'linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.7) 70%, transparent 100%)',
+        }}
+      >
+        <PixelSkyline variant="near" theme={theme} />
       </div>
 
       {/* Optional CRT Scanlines Overlay */}
