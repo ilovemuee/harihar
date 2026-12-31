@@ -10,6 +10,7 @@ import {
   Search,
 } from 'lucide-react';
 import { resumeData } from '../data/resumeData';
+import hariPhoto from '../assets/hari-photo.jpg';
 
 const NAV_LINKS = [
   { id: 'about', label: 'ABOUT', href: '#about' },
@@ -53,14 +54,17 @@ export function Navbar({
         {/* Brand */}
         <a href="#top" className="group flex items-center gap-2.5">
           <span
-            className="flex h-9 w-9 items-center justify-center border-2 font-pixel text-[10px] font-bold transition-colors"
+            className="flex h-9 w-9 overflow-hidden border-2 transition-colors"
             style={{
               borderColor: 'var(--border-accent)',
               backgroundColor: 'var(--accent-tcs-soft)',
-              color: 'var(--accent-primary)',
             }}
           >
-            HL
+            <img
+              src={hariPhoto}
+              alt={resumeData.personal.name}
+              className="h-full w-full object-cover object-top"
+            />
           </span>
           <div className="flex flex-col leading-none">
             <span className="font-display text-sm font-bold tracking-tight">

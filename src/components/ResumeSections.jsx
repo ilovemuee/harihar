@@ -18,7 +18,8 @@ import {
   ScanFace,
 } from 'lucide-react';
 import { resumeData } from '../data/resumeData';
-import { PixelDevAvatar, PixelServerRack } from './PixelArtAssets';
+import { PixelServerRack } from './PixelArtAssets';
+import hariPhoto from '../assets/hari-photo.jpg';
 import { useInView } from '../hooks/useParallax';
 
 function SectionHeader({ tag, title, subtitle }) {
@@ -58,13 +59,17 @@ export function AboutSection() {
         {/* Developer Profile Card */}
         <div className="pro-card flex flex-col items-center justify-between p-6 text-center lg:col-span-4">
           <div
-            className="border-2 p-2"
+            className="overflow-hidden border-2 p-1.5"
             style={{
               borderColor: 'var(--border-accent)',
-              backgroundColor: 'var(--bg-code)',
+              backgroundColor: 'var(--bg-subtle)',
             }}
           >
-            <PixelDevAvatar className="h-32 w-32" />
+            <img
+              src={hariPhoto}
+              alt={`${personal.name} — ${personal.role} at ${personal.company}`}
+              className="h-40 w-40 object-cover object-top"
+            />
           </div>
 
           <div className="mt-4">
