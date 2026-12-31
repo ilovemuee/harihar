@@ -212,45 +212,45 @@ export function PixelSkyline({ variant = 'far', theme = 'dark', className = '' }
 
   const bodyPrimary = isLight
     ? isFar
-      ? '#cbd5e1'
-      : '#94a3b8'
+      ? '#94a3b8'
+      : '#475569'
     : isFar
-      ? '#0d1526'
-      : '#111c33';
+      ? '#1b2a47'
+      : '#0f1b33';
 
   const bodySecondary = isLight
     ? isFar
-      ? '#dbe4ee'
-      : '#a8b8cc'
+      ? '#aebfd4'
+      : '#64748b'
     : isFar
-      ? '#131f38'
-      : '#182745';
+      ? '#24375c'
+      : '#162647';
 
   const roofTrim = isLight
     ? isFar
-      ? '#94a3b8'
-      : '#64748b'
+      ? '#64748b'
+      : '#334155'
     : isFar
-      ? '#1e2f52'
-      : '#263b63';
+      ? '#38bdf8'
+      : '#60a5fa';
 
   const winLit = isLight
     ? isFar
-      ? '#f8fafc'
+      ? '#ffffff'
       : '#e0f2fe'
     : isFar
-      ? '#38bdf8'
-      : '#fbbf24';
+      ? '#7dd3fc'
+      : '#fde047';
 
   const winCool = isLight
     ? '#bae6fd'
     : isFar
-      ? '#60a5fa'
-      : '#38bdf8';
+      ? '#38bdf8'
+      : '#7dd3fc';
 
   const winDim = isLight
-    ? '#e2e8f0'
-    : '#1e293b';
+    ? '#cbd5e1'
+    : '#1e3254';
 
   if (isFar) {
     // Far layer: tall distant metropolitan skyscrapers & spires
@@ -324,7 +324,7 @@ export function PixelSkyline({ variant = 'far', theme = 'dark', className = '' }
                       width="3"
                       height="4"
                       fill={seed > 8 ? winLit : seed > 6 ? winCool : winDim}
-                      opacity={isLight ? 0.75 : seed > 6 ? 0.5 : 0.35}
+                      opacity={isLight ? 0.92 : seed > 6 ? 0.85 : 0.55}
                     />
                   );
                 })
@@ -375,7 +375,7 @@ export function PixelSkyline({ variant = 'far', theme = 'dark', className = '' }
             {/* Side depth bevel */}
             <rect x={b.x + b.w - 6} y={b.y} width="6" height={b.h} fill={roofTrim} opacity="0.5" />
             {/* Top cornice highlight */}
-            <rect x={b.x} y={b.y} width={b.w} height="2" fill={winCool} opacity={isLight ? 0.65 : 0.35} />
+            <rect x={b.x} y={b.y} width={b.w} height="2" fill={winCool} opacity={isLight ? 0.85 : 0.75} />
 
             {/* Floor-by-floor architectural windows */}
             {b.style === 'glass'
@@ -398,7 +398,7 @@ export function PixelSkyline({ variant = 'far', theme = 'dark', className = '' }
                         width="12"
                         height="4"
                         fill={(idx + f) % 2 === 0 ? winCool : winLit}
-                        opacity={isLight ? 0.85 : 0.65}
+                        opacity={isLight ? 0.95 : 0.9}
                       />
                     )}
                   </g>
@@ -414,7 +414,7 @@ export function PixelSkyline({ variant = 'far', theme = 'dark', className = '' }
                         width="5"
                         height="5"
                         fill={seed === 0 ? winLit : seed < 3 ? winCool : winDim}
-                        opacity={isLight ? 0.82 : seed < 3 ? 0.65 : 0.45}
+                        opacity={isLight ? 0.95 : seed < 3 ? 0.9 : 0.6}
                       />
                     );
                   })

@@ -124,23 +124,33 @@ export function HeroParallaxScene({ scrollY, mouseX, mouseY, theme }) {
         </div>
       </div>
 
-      {/* LAYER 3: Far Skyscrapers — crisp, unobstructed, slower vertical parallax */}
+      {/* Soft horizon twilight glow behind skyscrapers so building silhouettes pop clearly */}
       <div
-        className="absolute -inset-x-10 bottom-0 h-44 sm:h-52"
+        className="absolute inset-x-0 bottom-0 h-56"
         style={{
-          transform: `translate3d(${mouseX * -14}px, ${y * 0.32}px, 0)`,
-          opacity: isLight ? 0.72 : 0.85,
+          background: isLight
+            ? 'linear-gradient(to top, rgba(56, 189, 248, 0.25), transparent)'
+            : 'linear-gradient(to top, rgba(56, 189, 248, 0.22), rgba(37, 99, 235, 0.08) 55%, transparent)',
+        }}
+      />
+
+      {/* LAYER 3: Far Skyscrapers — crisp, visible, slower vertical parallax */}
+      <div
+        className="absolute -inset-x-10 bottom-0 h-48 sm:h-60"
+        style={{
+          transform: `translate3d(${mouseX * -14}px, ${y * 0.35}px, 0)`,
+          opacity: isLight ? 0.88 : 0.92,
         }}
       >
         <PixelSkyline variant="far" theme={theme} />
       </div>
 
-      {/* LAYER 4: Near Corporate Tech-Campus Buildings — faster foreground depth */}
+      {/* LAYER 4: Near Corporate Tech-Campus Buildings — crisp foreground parallax */}
       <div
-        className="absolute -inset-x-14 bottom-0 h-32 sm:h-40"
+        className="absolute -inset-x-14 bottom-0 h-36 sm:h-44"
         style={{
-          transform: `translate3d(${mouseX * -24}px, ${y * 0.16}px, 0)`,
-          opacity: isLight ? 0.92 : 0.96,
+          transform: `translate3d(${mouseX * -26}px, ${y * 0.18}px, 0)`,
+          opacity: 1,
         }}
       >
         <PixelSkyline variant="near" theme={theme} />
